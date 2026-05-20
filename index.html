@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ultimate Gaming Website</title>
+
+</head>
+
+<body style="
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+">
+
+<!-- BACKGROUND MUSIC -->
+
+<audio autoplay loop>
+
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+
+</audio>
+
+<!-- NAVBAR -->
+
+<div style="
+background:#111;
+padding:20px;
+box-shadow:0px 0px 20px cyan;
+">
+
+<a href="index.html" style="
+color:cyan;
+margin:20px;
+text-decoration:none;
+font-size:25px;
+">
+Home
+</a>
+
+<a href="about.html" style="
+color:white;
+margin:20px;
+text-decoration:none;
+font-size:25px;
+">
+About
+</a>
+
+<a href="contact.html" style="
+color:white;
+margin:20px;
+text-decoration:none;
+font-size:25px;
+">
+Contact
+</a>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 id="title" style="
+font-size:70px;
+color:cyan;
+text-shadow:0px 0px 20px cyan;
+margin-top:30px;
+transition:0.5s;
+">
+GAMER ZONE 🎮
+</h1>
+
+<p style="
+font-size:25px;
+">
+Welcome To My Ultimate Gaming Website 🔥
+</p>
+
+<!-- MAIN IMAGE -->
+
+<img
+src="https://images.unsplash.com/photo-1542751371-adc38448a05e"
+width="500"
+style="
+border-radius:20px;
+box-shadow:0px 0px 20px cyan;
+">
+
+<br><br>
+
+<!-- SCORE -->
+
+<h2 id="score">
+SCORE : 0
+</h2>
+
+<!-- TIMER -->
+
+<h2 id="timer">
+TIME : 10
+</h2>
+
+<!-- ENEMY -->
+
+<img
+id="enemy"
+onclick="hitEnemy()"
+src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png"
+width="120"
+style="
+position:relative;
+cursor:pointer;
+transition:0.2s;
+">
+
+<br><br>
+
+<!-- HIT BUTTON -->
+
+<button
+onclick="hitEnemy()"
+style="
+padding:15px 30px;
+font-size:25px;
+background:hotpink;
+border:none;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0px 0px 20px hotpink;
+transition:0.3s;
+"
+onmouseover="this.style.transform='scale(1.1)'"
+onmouseout="this.style.transform='scale(1)'"
+>
+HIT ENEMY 💥
+</button>
+
+<br><br>
+
+<!-- RESTART BUTTON -->
+
+<button
+onclick="restartGame()"
+style="
+padding:15px 30px;
+font-size:25px;
+background:cyan;
+border:none;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0px 0px 20px cyan;
+transition:0.3s;
+"
+onmouseover="this.style.transform='scale(1.1)'"
+onmouseout="this.style.transform='scale(1)'"
+>
+RESTART 🔥
+</button>
+
+<script>
+
+let score = 0;
+
+let time = 10;
+
+let gameOver = false;
+
+/* HIT ENEMY */
+
+function hitEnemy(){
+
+if(gameOver == false){
+
+score++;
+
+document.getElementById("score").innerHTML =
+"SCORE : " + score;
+
+moveEnemy();
+
+}
+
+}
+
+/* MOVE ENEMY */
+
+function moveEnemy(){
+
+let enemy =
+document.getElementById("enemy");
+
+let x =
+Math.floor(Math.random()*500);
+
+let y =
+Math.floor(Math.random()*300);
+
+enemy.style.left = x + "px";
+
+enemy.style.top = y + "px";
+
+}
+
+/* TIMER */
+
+let timer = setInterval(startTimer,1000);
+
+function startTimer(){
+
+if(time > 0){
+
+time--;
+
+document.getElementById("timer").innerHTML =
+"TIME : " + time;
+
+}
+
+else{
+
+gameOver = true;
+
+document.getElementById("timer").innerHTML =
+"💀 GAME OVER 💀";
+
+clearInterval(timer);
+
+}
+
+}
+
+/* RESTART */
+
+function restartGame(){
+
+location.reload();
+
+}
+
+/* TITLE COLOR ANIMATION */
+
+setInterval(changeColor,1000);
+
+function changeColor(){
+
+let title =
+document.getElementById("title");
+
+if(title.style.color=="cyan"){
+
+title.style.color="hotpink";
+
+title.style.textShadow=
+"0px 0px 20px hotpink";
+
+}
+
+else{
+
+title.style.color="cyan";
+
+title.style.textShadow=
+"0px 0px 20px cyan";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
