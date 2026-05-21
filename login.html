@@ -32,9 +32,9 @@ GAMER LOGIN 🎮
 </h1>
 
 <input
-id="username"
-type="text"
-placeholder="Username"
+id="email"
+type="email"
+placeholder="Email"
 style="
 width:90%;
 padding:15px;
@@ -58,7 +58,7 @@ border-radius:10px;
 ">
 
 <button
-onclick="login()"
+onclick="loginUser()"
 style="
 padding:15px 30px;
 font-size:20px;
@@ -76,31 +76,53 @@ LOGIN 🚀
 
 </div>
 
-<script>
+<script type="module">
 
-function login(){
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
 
-let user =
-document.getElementById("username").value;
+import { 
+getAuth,
+signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBa3oImQWzTWtdfhculrAVL3oRdbSaeex4",
+  authDomain: "yadavwebsite-8abf5.firebaseapp.com",
+  projectId: "yadavwebsite-8abf5",
+  storageBucket: "yadavwebsite-8abf5.firebasestorage.app",
+  messagingSenderId: "221019556456",
+  appId: "1:221019556456:web:6b89d61517bc4d45f089dd"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+window.loginUser = function(){
+
+let email =
+document.getElementById("email").value;
 
 let pass =
 document.getElementById("password").value;
 
-if(user=="gamer" && pass=="1234"){
+signInWithEmailAndPassword(auth, email, pass)
+
+.then(() => {
 
 document.getElementById("message").innerHTML =
 "🔥 LOGIN SUCCESS 🔥";
 
 window.location.href="index.html";
 
-}
+})
 
-else{
+.catch((error) => {
 
 document.getElementById("message").innerHTML =
-"❌ WRONG PASSWORD ❌";
+"❌ " + error.message;
 
-}
+});
 
 }
 
